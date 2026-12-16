@@ -1792,8 +1792,10 @@ export class MonkeyInvadersEngine {
   }
 
   private checkWaveClear() {
-    if (this.enemies.length > 0 || this.boss) return;
-    if (this.state !== "playing") return;
+    // Collision resolution leaves defeated enemies for the next simulation step.
+    // A completely defeated formation used to skip that cleanup indefinitely.
+    if (this.state !== "playing" || this.boss || this.enemies.some(enemy => enemy.hp > 0)) return;
+    this.enemies = [];
     this.state = "waveClear";
     this.stateTime = 0;
     this.waveTimer = 1.45;
